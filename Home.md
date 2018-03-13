@@ -20,7 +20,9 @@
 [강의 1,2 - 물리의 기초와 시간 - Chapter 1](https://github.com/dknife/PBM2018/blob/master/LectureNotes/LecGP02_MassForceTime.pdf)
 
 
+### 실습
 
+[실습 1 - 파이썬 기초|ex01_pythonbasics]
 
 --------------------
 
