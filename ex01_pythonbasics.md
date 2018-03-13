@@ -46,4 +46,25 @@ def add(a, b) :
 
 
 print(100, 200, add(100,200))
+
+
+array = [4,3,78,4,12,34,23,90,13,14]
+
+
+def bsort(a) :
+
+    for i in range(0, len(a)-1) :
+        for j in range(i, len(a)-1) :
+            if a[j] > a[j+1] :
+                temp = a[j]
+                a[j] = a[j+1]
+                a[j+1] = temp
+
+    return a
+
+#sorted = bsort(array)
+s = sorted(array)
+print(s)
+print(array)
+
 ```
