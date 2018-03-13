@@ -1,3 +1,28 @@
-Welcome to the PBM2018 wiki!
+<h2><a href="https://github.com/dknife/dknife.github.io/wiki">강영민 홈페이지로 돌아가기</a></h2>
 
-물리기반모델링
+### 2018-1학기 동명대학교 게임공학과
+
+### 물리기반 모델링 수업
+
+수업의 목표: 물리 모델을 이용한 사실적 동작 생성 기법에 대해 이해한다.
+
+
+
+### 2018 실습 
+
+
+
+### 강의 노트
+
+
+[강의 0 - 물리기반 모델링의 소개](https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecGP01_basics.pdf)
+
+[강의 1,2 - 물리의 기초와 시간 - Chapter 1](https://github.com/dknife/PBM2017/raw/master/LectureNotes/LecKOR02ForceAndTime.pdf)
+
+
+
+
+--------------------
+
+
+ 
