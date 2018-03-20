@@ -29,6 +29,8 @@
 
 [[실습 3 - 기본 그리기|ex03_basicOpenGL]]
 
+  [[실습 3-1 - 그리기 개선|ex03_basicOpenGL-1]]
+
 [[실습 4 - timer|ex04_Timer]]
 
 --------------------
