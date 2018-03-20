@@ -17,8 +17,9 @@
 
 [강의 0 - 물리기반 모델링의 소개](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecGP01_basics.pdf)
 
-[강의 1,2 - 물리의 기초와 시간 - Chapter 1](https://github.com/dknife/PBM2018/blob/master/LectureNotes/LecGP02_MassForceTime.pdf)
+[강의 1,2 - 물리의 기초와 시간 - Chapter 1](https://github.com/dknife/PBM2018/blob/master/LectureNotes/LecKOR02ForceAndTime.pdf)
 
+[강의 3 - 운동학 - Chapter 1](https://github.com/dknife/PBM2018/blob/master/LectureNotes/LecKOR03Kinematics.pdf)
 
 ### 실습
 
