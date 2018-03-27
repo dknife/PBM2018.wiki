@@ -8,15 +8,22 @@ import time
 import numpy as np
 
 import TUGame
-
+import random
 
 class myGame(TUGame.Game) :
     def __init__(self, w, h, title):
         super().__init__(w,h,title)
 
-        self.initLoc = np.array([0,10,0])
-        self.initVel = np.array([0,0,0])
-        self.cameraAt([30,30,30], [0,0,0])
+        self.loc = []
+        self.vel = []
+        for i in range(0,1000) :
+            self.loc.append(np.array([0,10,0]))
+            self.vel.append(np.array([
+                30.0*(random.random()-0.5),
+                random.random()*30,
+                30.0 * (random.random() - 0.5)]))
+
+        self.cameraAt([50,0,50], [0,0,0])
 
     def frame(self):
         #dt = self.getDt()
@@ -25,9 +32,11 @@ class myGame(TUGame.Game) :
         super().frame()
         # your code here
 
-        ballPosition = self.initLoc
+        g = np.array([0.0,-9.8,0.0])
 
-        self.drawBall(ballPosition)
+        for i in range(0,1000) :
+            pos = self.loc[i] + self.vel[i]*et + 0.5 * g * et*et
+            self.drawBall(pos)
 
         super().afterFrame()
 
