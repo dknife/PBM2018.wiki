@@ -38,9 +38,11 @@
 [[실습 5 - my clock|ex05_Clock]]
 
 > [[실습 5-1 - my clock 시계만들기|ex05_Clock2]]
---------------------
-
 
 [[실습 6 - Simulation Engine|ex06_simEngine]]
+
+> [[실습 6-1 - 등가속 운동|ex06_gravityKinematics]]
+
+--------------------
 
  
