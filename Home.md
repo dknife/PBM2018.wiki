@@ -47,7 +47,7 @@
 
 > [[실습 6-2 - 수치적분 버전|ex06_gravityNumIntegration]]
 
-> [[실습 6-2 - 중력과 바람|ex06_gravityAndWind]]
+> [[실습 6-3 - 중력과 바람|ex06_gravityAndWind]]
 
 
 --------------------
