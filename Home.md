@@ -42,6 +42,8 @@
 [[실습 6 - Simulation Engine|ex06_simEngine]]
 
 > [[실습 6-1 - 등가속 운동|ex06_gravityKinematics]]
+> [[실습 6-2 - 수치적분 버전|ex06_gravityNumIntegration]]
+
 
 --------------------
 
