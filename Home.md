@@ -49,6 +49,9 @@
 
 > [[실습 6-3 - 중력과 바람|ex06_gravityAndWind]]
 
+#### 조명을 포함한 시뮬레이션 환경
+
+[[실습 7 - Simulation Engine|ex07_simEngine]] 
 
 --------------------
 
