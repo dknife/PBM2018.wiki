@@ -4,11 +4,12 @@
 from OpenGL.GLUT import *
 from OpenGL.GL import *
 from OpenGL.GLU import *
-import time
+
+import random
 import numpy as np
 
-import TUGame
-import random
+from TUGameEngine import TUGame
+
 
 class myGame(TUGame.Game) :
     def __init__(self, w, h, title):
@@ -16,17 +17,62 @@ class myGame(TUGame.Game) :
 
         self.initObjects()
 
-        self.cameraAt([50,20,50], [0,0,0])
+        self.cameraAt([50,50,50], [0,0,0])
+
+        obj = self.addObject("bar1", 1)
+        obj.translate(-40,10,-40)
+        obj.scale(1, 20, 1)
+        obj.color(1,1,0,1.0)
+        obj = self.addObject("bar2", 1)
+        obj.translate( 40, 10, -40)
+        obj.scale(1, 20, 1)
+        obj.color(1, 1, 0, 1.0)
+        obj = self.addObject("bar3", 1)
+        obj.translate( 40, 10,  40)
+        obj.scale(1, 20, 1)
+        obj.color(1, 1, 0, 1.0)
+        obj = self.addObject("bar4", 1)
+        obj.translate(-40, 10,  40)
+        obj.scale(1, 20, 1)
+        obj.color(1, 1, 0, 1.0)
+
+        obj = self.addTransparentCube("water")
+        obj.scale(80,10,80)
+        obj.translate(0,5,0)
+        obj.color(0,0.5,1,0.75)
+
+        wall = self.addTransparentObject("wall1", 1)
+        wall.scale(80, 20, 0.1)
+        wall.translate(0,10,40)
+        wall.color(1,1,1,0.5)
+
+        wall = self.addTransparentObject("wall2", 1)
+        wall.scale(80, 20, 0.1)
+        wall.translate(0,10,-40)
+        wall.color(1,1,1,0.5)
+
+        wall = self.addTransparentObject("wall2", 1)
+        wall.scale(80, 20, 0.1)
+        wall.translate(40, 10, 0)
+        wall.rotate(90,0,0)
+        wall.color(1, 1, 1, 0.5)
+
+        wall = self.addTransparentObject("wall2", 1)
+        wall.scale(80, 20, 0.1)
+        wall.translate(-40, 10, 0)
+        wall.rotate(90, 0, 0)
+        wall.color(1, 1, 1, 0.5)
+
 
     def initObjects(self):
         self.loc = []
         self.vel = []
         for i in range(0, 500):
-            self.loc.append(np.array([0, 10, 0]))
+            self.loc.append(np.array([0, 15, 0]))
             self.vel.append(np.array([
-                60.0 * (random.random() - 0.5),
-                random.random() * 30,
-                60.0 * (random.random() - 0.5)]))
+                30.0 * (random.random() - 0.5),
+                -random.random() * 10,
+                30.0 * (random.random() - 0.5)]))
 
     def frame(self):
 
@@ -35,27 +81,57 @@ class myGame(TUGame.Game) :
         super().frame()
         # your code here
 
-        g = np.array([0.0,-90.8,0.0])
-        wind = np.array([30.0, 0,0])
+        g = np.array([0.0,-9.8,0.0])
+
         # collision detection and handling
         epsilon = 0.9
 
         # numerical integration
         random.seed(1)
         for i in range(0,500) :
-            self.vel[i] = self.vel[i] + (g+wind)*dt
+            self.vel[i] = self.vel[i] + (g)*dt
             self.loc[i] = self.loc[i] + self.vel[i]*dt
             glColor3f(random.random(), random.random(), random.random())
             self.drawBall(self.loc[i])
 
         # collision detection and handling
+        # floor
         for i in range(0, 500):
             if self.loc[i][1] < 0.0:
                 self.loc[i][1] *= -epsilon
                 if self.vel[i][1] < 0.0:
                     self.vel[i][1] *= -epsilon;
+        # right wall (x=40)
+        for i in range(0, 500):
+            if self.loc[i][0] > 40.0:
+                penetration = self.loc[i][0] - 40.0
+                self.loc[i][0] -= (1.0+epsilon)*penetration
+                if self.vel[i][0] > 0.0:
+                    self.vel[i][0] *= -epsilon;
 
+        # left wall (x=-40)
+        for i in range(0, 500):
+            if self.loc[i][0] < -40.0:
+                penetration = -40.0 - self.loc[i][0]
+                self.loc[i][0] += (1.0+epsilon)*penetration
+                if self.vel[i][0] < 0.0:
+                    self.vel[i][0] *= -epsilon;
 
+        # near wall (z=40)
+        for i in range(0, 500):
+            if self.loc[i][2] > 40.0:
+                penetration = self.loc[i][2] - 40.0
+                self.loc[i][2] -= (1.0+epsilon)*penetration
+                if self.vel[i][2] > 0.0:
+                    self.vel[i][2] *= -epsilon;
+
+        # far wall (z=-40)
+        for i in range(0, 500):
+            if self.loc[i][2] < -40.0:
+                penetration = -40.0 - self.loc[i][2]
+                self.loc[i][2] += (1.0+epsilon)*penetration
+                if self.vel[i][2] < 0.0:
+                    self.vel[i][2] *= -epsilon;
 
         super().afterFrame()
 
@@ -77,47 +153,23 @@ def draw() :
     game.frame()
 
 game.start(draw, key)
+
 ```
 
-### TUGame.py
+### TUGameEngine Subdirectory
+
+#### TUGame.py
 
 ``` python
 import time
-
 from OpenGL.GLUT import *
 from OpenGL.GL import *
 from OpenGL.GLU import *
 
-class Lighting:
-    def __init__(self):
-        self.Ld = [1., 1., 1., 1.]
-        self.Ls = [1., 1., 1., 1.]
-        self.La = [0., 0., 0., 1.]
-        self.Md = [1., 1., 1., 1.]
-        self.Ms = [1., 1., 1., 1.]
-        self.Ma = [0., 0., 0., 1.]
-        self.Lpos = [1,1,1,0]
-        self.shininess = [50]
-
-
-    def LightSet(self):
-        glEnable(GL_LIGHTING)
-        glEnable(GL_LIGHT0)
-        glEnable(GL_COLOR_MATERIAL)
-        glLightfv(GL_LIGHT0, GL_DIFFUSE, self.Ld)
-        glLightfv(GL_LIGHT0, GL_SPECULAR, self.Ls)
-        glLightfv(GL_LIGHT0, GL_AMBIENT, self.La)
-        #glMaterialfv(GL_FRONT, GL_DIFFUSE, self.Md)
-        glMaterialfv(GL_FRONT, GL_SPECULAR, self.Ms)
-        glMaterialfv(GL_FRONT, GL_AMBIENT, self.Ma)
-        glMaterialfv(GL_FRONT, GL_SHININESS, self.shininess)
-    def LightPosition(self):
-        glLightfv(GL_LIGHT0, GL_POSITION, self.Lpos)
-
-    def SetLightPos(self, pos):
-        self.Lpos = pos
-
-
+from TUGameEngine.Camera import *
+from TUGameEngine.Lighting import *
+from TUGameEngine.Timer import *
+from TUGameEngine.Scene import *
 
 class Graphics:
     def drawGrid(self, numberOfLines):
@@ -142,6 +194,110 @@ class Graphics:
         glutSolidSphere(1.0, 20, 20)
         glPopMatrix()
 
+
+
+
+
+
+class Game:
+    def __init__(self, w, h, title):
+        self.cam = Camera(60., 1.0, 0.1, 1000.0)
+        self.cam.setPos([10,10,10], [0,0,0])
+        self.timer = Timer()
+        self.gridMode = False
+
+        self.graphics = Graphics()
+        self.lighting = Lighting()
+        self.scene = Scene()
+
+        glutInit(sys.argv)
+        glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB | GLUT_DEPTH)
+        glutInitWindowSize(w, h)
+        glutInitWindowPosition(100, 100)
+        glutCreateWindow(title)
+        glClearColor(0.25, 0.25, 0.25, 1.0)
+        glEnable(GL_DEPTH_TEST)
+        self.lighting.LightSet()
+
+
+    def reshape(self, w, h):
+        self.cam.setAsp(w,h)
+        glViewport(0,0, w,h)
+
+    def grid(self, option):
+        self.gridMode = option
+
+    def timerStart(self):
+        self.timer.start()
+
+    def timerStop(self):
+        self.timer.stop()
+
+    def timerReset(self):
+        self.timer.reset()
+
+
+    def getDt(self):
+        return self.timer.getDt()
+
+    def getEt(self):
+        return self.timer.getEt()
+
+    def frame(self):
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+        self.cam.applyCamera()
+        self.lighting.LightPosition()
+        if self.gridMode :
+            self.graphics.drawGrid(100)
+
+    def afterFrame(self):
+
+        self.scene.draw()
+        glFlush()
+
+    def start(self, displayCallback, keyCallback):
+        glutDisplayFunc(displayCallback)
+        glutIdleFunc(displayCallback)
+        glutKeyboardFunc(keyCallback)
+        glutReshapeFunc(self.reshape)
+        glutMainLoop()
+
+    def drawBall(self, pos):
+        self.graphics.drawBall(pos)
+
+    def cameraAt(self, eye, target, up=[0,1,0]):
+        self.cam.setPos(eye, target, up)
+
+    def addObject(self, name, type):
+        obj = VisualObj()
+        obj.setNameAndType(name, type)
+        self.scene.opaqueChildren.add(obj)
+        return obj
+
+    def addSphere(self, name):
+        return self.addObject(name, 0)
+
+    def addCube(self, name):
+        return self.addObject(name, 1)
+
+    def addTransparentObject(self, name, type):
+        obj = VisualObj()
+        obj.setNameAndType(name, type)
+        self.scene.transChildren.add(obj)
+        return obj
+
+    def addTransparentSphere(self, name):
+        return self.addTransparentObject(name, 0)
+
+
+    def addTransparentCube(self, name):
+        return self.addTransparentObject(name, 1)
+```
+
+#### Timer.py
+
+``` python
+import time
 
 class Timer:
 
@@ -188,16 +344,186 @@ class Timer:
     def getEt(self):
         self.getDt()
         return self.et
+```
+
+#### Scene.py
+
+``` python
+import numpy as np
+from OpenGL.GLUT import *
+from OpenGL.GL import *
+from OpenGL.GLU import *
+
+class VisualObj :
+    def __init__(self):
+        self.T = np.array([0., 0., 0.]) # translation
+        self.R = np.array([0., 0., 0.]) # yaw, roll, pitch
+        self.S = np.array([1., 1., 1.]) # x-, y-, z-scale
+
+        self.col = np.array([1., 1., 1., 1.])
+        self.name = b"None"
+        self.type = b"None"
+        self.children = set([])
+
+    def translate(self, x,y,z):
+        self.T = np.array([x,y,z])
+    def rotate(self, yaw, pitch, roll):
+        self.R = np.array([yaw, pitch, roll])
+    def scale(self, x,y,z):
+        self.S = np.array([x,y,z])
+    def color(self, r, g, b, a=1.0):
+        self.col = np.array([r,g,b,a])
+
+    def setNameAndType(self, name, type):
+        self.name = name
+        self.type = type
+
+    def addChild(self, name, type):
+        obj = VisualObj()
+        obj.setNameAndType(name, type)
+        self.children.add(obj)
+        return obj
+
+    def find(self, name):
+        if self.name is name :
+            return self
+        else :
+            for e in self.children :
+                found = e.find(name)
+                if found is not None :
+                    return found
+        return None
+
+    def drawObject(self):
+
+        glColor4fv(self.col)
+        glPushMatrix()
+
+        if self.type is 0 :
+            glTranslatef(self.T[0], self.T[1], self.T[2])
+            glRotatef(self.R[0], 0, 1, 0) # yaw
+            glRotatef(self.R[1], 0, 0, 1) # roll
+            glRotatef(self.R[2], 1, 0, 0) # pitch
+            glPushMatrix()
+            glScalef(self.S[0], self.S[1], self.S[2])
+            glutSolidSphere(1.0, 20, 20)
+            glPopMatrix()
+
+        elif self.type is 1 :
+            glTranslatef(self.T[0], self.T[1], self.T[2])
+            glRotatef(self.R[0], 0, 1, 0)  # yaw
+            glRotatef(self.R[1], 0, 0, 1)  # roll
+            glRotatef(self.R[2], 1, 0, 0)  # pitch
+            glPushMatrix()
+            glScalef(self.S[0], self.S[1], self.S[2])
+            glutSolidCube(1.0)
+            glPopMatrix()
+
+        for child in self.children :
+            child.drawObject()
+
+        glPopMatrix()
+
+
+class Scene :
+    def __init__(self):
+        self.lights = set([])
+        self.opaqueChildren = set([])
+        self.transChildren = set([])
+
+    def addObject(self, name, type):
+        obj = VisualObj()
+        obj.setNameAndType(name, type)
+        self.opaqueChildren.add(obj)
+        return obj
+
+    def addTransparentObject(self, name, type):
+        obj = VisualObj()
+        obj.setNameAndType(name, type)
+        self.transChildren.add(obj)
+        return obj
+
+    def find(self, name):
+        for obj in self.opaqueChildren:
+            found = obj.find(name)
+            if found is not None :
+                return found
+
+        for obj in self.transChildren:
+            found = obj.find(name)
+            if found is not None:
+                return found
+
+        return None
+
+
+    def draw(self):
+
+        glEnable(GL_LIGHTING)
+        glPushMatrix()
+        for obj in self.opaqueChildren :
+            obj.drawObject()
+
+        glEnable(GL_BLEND)
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
+        for obj in self.transChildren :
+            obj.drawObject()
+        glDisable(GL_BLEND)
+        glPopMatrix()
+```
+
+#### Lighting.py
+
+``` python
+from OpenGL.GL import *
+from OpenGL.GLU import *
+
+class Lighting:
+    def __init__(self):
+        self.Ld = [1., 1., 1., 1.]
+        self.Ls = [1., 1., 1., 1.]
+        self.La = [0., 0., 0., 1.]
+        self.Md = [1., 1., 1., 1.]
+        self.Ms = [1., 1., 1., 1.]
+        self.Ma = [0., 0., 0., 1.]
+        self.Lpos = [1,1,0.2,0]
+        self.shininess = [50]
+
+
+    def LightSet(self):
+        glEnable(GL_LIGHTING)
+        glEnable(GL_LIGHT0)
+        glEnable(GL_COLOR_MATERIAL)
+        glLightfv(GL_LIGHT0, GL_DIFFUSE, self.Ld)
+        glLightfv(GL_LIGHT0, GL_SPECULAR, self.Ls)
+        glLightfv(GL_LIGHT0, GL_AMBIENT, self.La)
+        #glMaterialfv(GL_FRONT, GL_DIFFUSE, self.Md)
+        glMaterialfv(GL_FRONT, GL_SPECULAR, self.Ms)
+        glMaterialfv(GL_FRONT, GL_AMBIENT, self.Ma)
+        glMaterialfv(GL_FRONT, GL_SHININESS, self.shininess)
+    def LightPosition(self):
+        glLightfv(GL_LIGHT0, GL_POSITION, self.Lpos)
+
+    def SetLightPos(self, pos):
+        self.Lpos = pos
+
+```
+
+#### Camera.py
+
+``` python
+from OpenGL.GLUT import *
+from OpenGL.GL import *
+from OpenGL.GLU import *
 
 class Camera:
-
 
     def __init__(self, fov=60.0, asp=1.0, near=0.1, far=1000.0):
         self.fov = fov
         self.asp = asp
         self.near = near
         self.far = far
-        self.eye = [1, 1, 1]
+        self.eye = [10, 1, 1]
         self.target = [0, 0, 0]
         self.up = [0, 1, 0]
 
@@ -224,71 +550,4 @@ class Camera:
 
     def setAsp(self, w, h):
         self.asp = w/h
-
-class Game:
-    def __init__(self, w, h, title):
-        self.cam = Camera(60., 1.0, 0.1, 1000.0)
-        self.cam.setPos([10,10,10], [0,0,0])
-        self.timer = Timer()
-        self.gridMode = False
-
-        self.graphics = Graphics()
-        self.lighting = Lighting()
-
-        glutInit(sys.argv)
-        glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB | GLUT_DEPTH)
-        glutInitWindowSize(w, h)
-        glutInitWindowPosition(100, 100)
-        glutCreateWindow(title)
-        glClearColor(0.25, 0.25, 0.25, 1.0)
-        glEnable(GL_DEPTH_TEST)
-        self.lighting.LightSet()
-
-
-    def reshape(self, w, h):
-        self.cam.setAsp(w,h)
-        glViewport(0,0, w,h)
-
-    def grid(self, option):
-        self.gridMode = option
-
-    def timerStart(self):
-        self.timer.start()
-
-    def timerStop(self):
-        self.timer.stop()
-
-    def timerReset(self):
-        self.timer.reset()
-
-
-    def getDt(self):
-        return self.timer.getDt()
-
-    def getEt(self):
-        return self.timer.getEt()
-
-    def frame(self):
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
-        self.cam.applyCamera()
-        self.lighting.LightPosition()
-        if self.gridMode :
-            self.graphics.drawGrid(100)
-
-
-    def afterFrame(self):
-        glFlush()
-
-    def start(self, displayCallback, keyCallback):
-        glutDisplayFunc(displayCallback)
-        glutIdleFunc(displayCallback)
-        glutKeyboardFunc(keyCallback)
-        glutReshapeFunc(self.reshape)
-        glutMainLoop()
-
-    def drawBall(self, pos):
-        self.graphics.drawBall(pos)
-
-    def cameraAt(self, eye, target, up=[0,1,0]):
-        self.cam.setPos(eye, target, up)
 ```
