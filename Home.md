@@ -21,7 +21,7 @@
 
 [강의 3 - 운동학 ](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecKOR03Kinematics.pdf)
 
-[강의 4 - 역학과 수치적분](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecKOR04Dynamics.pdf)
+[강의 4 - 역학과 수치적분](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecKor04Dynamics.pdf)
 
 [강의 5 - 부력](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecKOR05Buoyance.pdf)
 
