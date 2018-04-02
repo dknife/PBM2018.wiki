@@ -23,7 +23,7 @@
 
 [강의 4 - 역학과 수치적분](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecKor04Dynamics.pdf)
 
-[강의 5 - 부력](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecKOR05Buoyance.pdf)
+[강의 5 - 다양한 힘](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecKOR05Buoyance.pdf)
 
 ### 실습
 
