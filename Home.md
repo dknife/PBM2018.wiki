@@ -19,7 +19,11 @@
 
 [강의 1,2 - 물리의 기초와 시간 - Chapter 1](https://github.com/dknife/PBM2018/blob/master/LectureNotes/LecKOR02ForceAndTime.pdf)
 
-[강의 3 - 운동학 - Chapter 1](https://github.com/dknife/PBM2018/blob/master/LectureNotes/LecKOR03Kinematics.pdf)
+[강의 3 - 운동학 ](https://github.com/dknife/PBM2018/blob/master/LectureNotes/LecKOR03Kinematics.pdf)
+
+[강의 4 - 역학과 수치적분](https://github.com/dknife/PBM2018/blob/master/LectureNotes/LecKOR04Dynamics.pdf)
+
+[강의 5 - 부력](https://github.com/dknife/PBM2018/blob/master/LectureNotes/LecKOR05Buoyance.pdf)
 
 ### 실습
 
