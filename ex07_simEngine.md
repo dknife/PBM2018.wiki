@@ -564,7 +564,7 @@ class Camera:
         self.near = near
         self.far = far
 
-    def setPos(self, eye, target, up=[1,0,0]):
+    def setPos(self, eye, target, up=[0,1,0]):
         self.eye = eye
         self.target = target
         self.up = up
