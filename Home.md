@@ -59,4 +59,4 @@
 
 --------------------
 
- 
+ > [[실습 7-1 - simple env|ex07_SimpleEnvironment]]
