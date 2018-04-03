@@ -57,6 +57,9 @@
 
 [[실습 7 - Simulation Engine|ex07_simEngine]] 
 
- > [[실습 7-1 - simple env|ex07_SimpleEnvironment]]
+> [[실습 7-1 - simple env|ex07_SimpleEnvironment]]
+
+> [[실습 7-2 - 동명게임엔진 사용하기|ex07_TUGameExample]]
+
 
 --------------------
