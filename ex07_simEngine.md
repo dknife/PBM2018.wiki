@@ -17,7 +17,7 @@ class myGame(TUGame.Game) :
 
         self.initObjects()
 
-        self.cameraAt([50,50,50], [0,0,0])
+        self.cameraAt([0,25,70], [0,0,0])
 
         obj = self.addObject("bar1", 1)
         obj.translate(-40,10,-40)
@@ -39,12 +39,8 @@ class myGame(TUGame.Game) :
         obj = self.addTransparentCube("water")
         obj.scale(80,10,80)
         obj.translate(0,5,0)
-        obj.color(0,0.5,1,0.75)
+        obj.color(0.5 , 0.75, 1.5, 0.8)
 
-        wall = self.addTransparentObject("wall1", 1)
-        wall.scale(80, 20, 0.1)
-        wall.translate(0,10,40)
-        wall.color(1,1,1,0.5)
 
         wall = self.addTransparentObject("wall2", 1)
         wall.scale(80, 20, 0.1)
@@ -63,16 +59,18 @@ class myGame(TUGame.Game) :
         wall.rotate(90, 0, 0)
         wall.color(1, 1, 1, 0.5)
 
+        self.setBackground("background.jpg")
+
 
     def initObjects(self):
         self.loc = []
         self.vel = []
         for i in range(0, 500):
-            self.loc.append(np.array([0, 15, 0]))
+            self.loc.append(np.array([0, 25, 0]))
             self.vel.append(np.array([
-                30.0 * (random.random() - 0.5),
+                60.0 * (random.random() - 0.5),
                 -random.random() * 10,
-                30.0 * (random.random() - 0.5)]))
+                60.0 * (random.random() - 0.5)]))
 
     def frame(self):
 
@@ -86,52 +84,58 @@ class myGame(TUGame.Game) :
         # collision detection and handling
         epsilon = 0.9
 
+
         # numerical integration
-        random.seed(1)
+        glColor3f(1.0, 1.0, 0.5)
         for i in range(0,500) :
+            
+
             self.vel[i] = self.vel[i] + (g)*dt
             self.loc[i] = self.loc[i] + self.vel[i]*dt
-            glColor3f(random.random(), random.random(), random.random())
             self.drawBall(self.loc[i])
 
         # collision detection and handling
         # floor
+        min = -40.0+1.0
+        max = 40.0-1.0
         for i in range(0, 500):
-            if self.loc[i][1] < 0.0:
+            if self.loc[i][1] < 0:
                 self.loc[i][1] *= -epsilon
                 if self.vel[i][1] < 0.0:
                     self.vel[i][1] *= -epsilon;
+
         # right wall (x=40)
         for i in range(0, 500):
-            if self.loc[i][0] > 40.0:
-                penetration = self.loc[i][0] - 40.0
+            if self.loc[i][0] > max:
+                penetration = self.loc[i][0] - max
                 self.loc[i][0] -= (1.0+epsilon)*penetration
                 if self.vel[i][0] > 0.0:
                     self.vel[i][0] *= -epsilon;
 
         # left wall (x=-40)
         for i in range(0, 500):
-            if self.loc[i][0] < -40.0:
-                penetration = -40.0 - self.loc[i][0]
+            if self.loc[i][0] < min:
+                penetration = min - self.loc[i][0]
                 self.loc[i][0] += (1.0+epsilon)*penetration
                 if self.vel[i][0] < 0.0:
                     self.vel[i][0] *= -epsilon;
 
         # near wall (z=40)
         for i in range(0, 500):
-            if self.loc[i][2] > 40.0:
-                penetration = self.loc[i][2] - 40.0
+            if self.loc[i][2] > max:
+                penetration = self.loc[i][2] - max
                 self.loc[i][2] -= (1.0+epsilon)*penetration
                 if self.vel[i][2] > 0.0:
                     self.vel[i][2] *= -epsilon;
 
         # far wall (z=-40)
         for i in range(0, 500):
-            if self.loc[i][2] < -40.0:
-                penetration = -40.0 - self.loc[i][2]
+            if self.loc[i][2] < min:
+                penetration = min - self.loc[i][2]
                 self.loc[i][2] += (1.0+epsilon)*penetration
                 if self.vel[i][2] < 0.0:
                     self.vel[i][2] *= -epsilon;
+
 
         super().afterFrame()
 
@@ -170,6 +174,7 @@ from TUGameEngine.Camera import *
 from TUGameEngine.Lighting import *
 from TUGameEngine.Timer import *
 from TUGameEngine.Scene import *
+from TUGameEngine.Background import *
 
 class Graphics:
     def drawGrid(self, numberOfLines):
@@ -195,10 +200,6 @@ class Graphics:
         glPopMatrix()
 
 
-
-
-
-
 class Game:
     def __init__(self, w, h, title):
         self.cam = Camera(60., 1.0, 0.1, 1000.0)
@@ -209,6 +210,9 @@ class Game:
         self.graphics = Graphics()
         self.lighting = Lighting()
         self.scene = Scene()
+        self.background = Background()
+
+
 
         glutInit(sys.argv)
         glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB | GLUT_DEPTH)
@@ -218,6 +222,10 @@ class Game:
         glClearColor(0.25, 0.25, 0.25, 1.0)
         glEnable(GL_DEPTH_TEST)
         self.lighting.LightSet()
+
+
+    def setBackground(self, filename):
+        self.background.loadImage(filename)
 
 
     def reshape(self, w, h):
@@ -245,7 +253,9 @@ class Game:
 
     def frame(self):
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
-        self.cam.applyCamera()
+
+        self.cam.applyCamera(self.background)
+
         self.lighting.LightPosition()
         if self.gridMode :
             self.graphics.drawGrid(100)
@@ -507,6 +517,7 @@ class Lighting:
     def SetLightPos(self, pos):
         self.Lpos = pos
 
+
 ```
 
 #### Camera.py
@@ -516,6 +527,7 @@ from OpenGL.GLUT import *
 from OpenGL.GL import *
 from OpenGL.GLU import *
 
+from TUGameEngine.Background import *
 class Camera:
 
     def __init__(self, fov=60.0, asp=1.0, near=0.1, far=1000.0):
@@ -529,7 +541,16 @@ class Camera:
 
 
 
-    def applyCamera(self):
+    def applyCamera(self, background):
+        if background is not None :
+            glDepthMask(GL_FALSE)
+            glMatrixMode(GL_PROJECTION)
+            glLoadIdentity()
+            glMatrixMode(GL_MODELVIEW)
+            glLoadIdentity()
+            background.draw()
+
+        glDepthMask(GL_TRUE)
         glMatrixMode(GL_PROJECTION)
         glLoadIdentity()
         gluPerspective(self.fov, self.asp, self.near, self.far)
@@ -543,11 +564,65 @@ class Camera:
         self.near = near
         self.far = far
 
-    def setPos(self, eye, target, up=[0,1,0]):
+    def setPos(self, eye, target, up=[1,0,0]):
         self.eye = eye
         self.target = target
         self.up = up
 
     def setAsp(self, w, h):
         self.asp = w/h
+```
+
+#### Background.py
+
+``` python
+from OpenGL.GLUT import *
+from OpenGL.GL import *
+from OpenGL.GLU import *
+
+
+# install Pilllow package, then you can use PIL
+from PIL import Image
+import numpy as np
+
+class Background :
+    def __init__(self):
+        self.img = None
+        self.img_data = None
+        self.tex = 0
+
+    def loadImage(self, filename):
+        self.img = Image.open(filename)
+        self.img_data = np.array(list(self.img.getdata()), np.uint8)
+
+        self.tex = glGenTextures(1)
+
+        glBindTexture(GL_TEXTURE_2D, self.tex)
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, self.img.size[0], self.img.size[1], 0, GL_RGB, GL_UNSIGNED_BYTE, self.img_data)
+        glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT)
+        glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT)
+        glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR)
+        glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST)
+
+
+
+    def draw(self):
+        if self.img is None :
+            return
+
+        glEnable(GL_TEXTURE_2D)
+        glBindTexture(GL_TEXTURE_2D, self.tex)
+        glBegin(GL_QUADS)
+        glTexCoord2fv([0, 1])
+        glVertex2fv([-1, -1])
+        glTexCoord2fv([1, 1])
+        glVertex2fv([1, -1])
+        glTexCoord2fv([1, 0])
+        glVertex2fv([1, 1])
+        glTexCoord2fv([0, 0])
+        glVertex2fv([-1, 1])
+        glEnd()
+
+        glDisable(GL_TEXTURE_2D)
+
 ```
