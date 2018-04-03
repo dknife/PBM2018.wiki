@@ -611,6 +611,8 @@ class Background :
             return
 
         glEnable(GL_TEXTURE_2D)
+        glDisable(GL_LIGHTING)
+        glColor3f(1,1,1)
         glBindTexture(GL_TEXTURE_2D, self.tex)
         glBegin(GL_QUADS)
         glTexCoord2fv([0, 1])
@@ -624,5 +626,7 @@ class Background :
         glEnd()
 
         glDisable(GL_TEXTURE_2D)
+        glEnable(GL_LIGHTING)
+
 
 ```
