@@ -193,10 +193,10 @@ class Graphics:
             glEnd()
         glEnable(GL_LIGHTING)
 
-    def drawBall(self, pos):
+    def drawBall(self, pos, radius=1.0):
         glPushMatrix()
         glTranslatef(pos[0], pos[1], pos[2])
-        glutSolidSphere(1.0, 20, 20)
+        glutSolidSphere(radius, 20, 20)
         glPopMatrix()
 
 
@@ -272,8 +272,8 @@ class Game:
         glutReshapeFunc(self.reshape)
         glutMainLoop()
 
-    def drawBall(self, pos):
-        self.graphics.drawBall(pos)
+    def drawBall(self, pos, radius=1.0):
+        self.graphics.drawBall(pos, radius)
 
     def cameraAt(self, eye, target, up=[0,1,0]):
         self.cam.setPos(eye, target, up)
