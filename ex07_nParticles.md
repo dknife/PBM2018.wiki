@@ -40,11 +40,16 @@ class myGame(TUGame.Game):
 
     def initObjects(self):
 
-        for i in range(0, nParticle) :
+        self.loc[0] = np.array([0.,0.,0.])
+        self.vel[0] = np.array([0.,0.,0.])
+        self.mass[0] = 1000.0
+
+        for i in range(1, nParticle) :
             self.loc[i] = np.array([
-                myRand(-40.0, 40.0), myRand(-10., 10.), myRand(-40.,40)])
+                myRand(-40.0, 40.0), myRand(-1., 1.), myRand(-40.,40)])
             self.vel[i] = np.array([
-                myRand(-40.0, 40.0), myRand(-10., 10.), myRand(-40.,40)])
+                self.loc[i][2], 0, -self.loc[i][0]])
+                #myRand(-40.0, 40.0), myRand(-1., 1.), myRand(-40.,40)])
 
 
     def frame(self):
@@ -54,15 +59,29 @@ class myGame(TUGame.Game):
         super().frame()
         # your code here
         dt = 0.01
+        G  = 50.0
         # compute force
+        for i in range(0, nParticle) :
+            self.force[i] = np.array([0., 0., 0.])
+
+        for i in range(0, nParticle) :
+            for j in range(i+1, nParticle) :
+                dir = self.loc[j] - self.loc[i]
+                d = np.linalg.norm(dir)
+                if d < 1.0 :
+                    d = 1.0
+                force_ij = G * self.mass[i]*self.mass[j] * dir / (d**3.)
+                self.force[i] += force_ij
+                self.force[j] -= force_ij
 
         # integration
         for i in range(0, nParticle) :
+            self.vel[i] += self.force[i]*dt/self.mass[i]
             self.loc[i] += self.vel[i]*dt
 
         glColor3f(1,1,0)
         for i in range(0,nParticle) :
-            self.drawBall(self.loc[i], 0.5*self.mass[i]**(1./3.))
+            self.drawBall(self.loc[i], 0.5*self.mass[i]**(1./6.))
 
         super().afterFrame()
 
@@ -87,5 +106,4 @@ def draw():
 
 
 game.start(draw, key)
-
 ```
