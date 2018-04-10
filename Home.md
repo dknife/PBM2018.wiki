@@ -65,6 +65,6 @@
 
 > [[실습 7-3 - 유체항력, 부력, 소용돌이|ex07_VariousForces]]
 
-> [[실습 7-4 - gravity|ex07_gravityForces]]
+
 
 --------------------
