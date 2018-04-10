@@ -22,7 +22,9 @@ class myGame(TUGame.Game):
         self.vel.append(np.array([  5.,  0., 0.]))
         self.vel.append(np.array([ -5.,  0., 0.]))
         self.mass.append(1.0)
-        self.mass.append(1.0)
+        self.mass.append(20.0)
+        self.force.append(np.array([0., 0., 0.]))
+        self.force.append(np.array([0., 0., 0.]))
 
         self.cameraAt([0,0,50], [0,0,0])
 
@@ -30,7 +32,10 @@ class myGame(TUGame.Game):
         self.setBackground(b"background.jpg")
 
     def initObjects(self):
-        return
+        self.loc[0] = np.array([-15., 5., 0.])
+        self.loc[1] = np.array([15., -5., 0.])
+        self.vel[0] = np.array([5., 0., 0.])
+        self.vel[1] = np.array([-5., 0., 0.])
 
 
     def frame(self):
@@ -39,12 +44,22 @@ class myGame(TUGame.Game):
 
         super().frame()
         # your code here
-
+        
         # compute force
+        for i in range(0, 2) :
+            self.force[i] = np.array([0.,0.,0.])
+
+        G = 350.0
+        dir = self.loc[1] - self.loc[0]
+        d = np.linalg.norm(dir)
+        dir = dir / d;
+        mag = G * self.mass[0] * self.mass[1] / (d*d)
+        self.force[0] = mag * dir;
+        self.force[1] = -self.force[0]
 
         # simulate with the force
         for i in range(0, 2) :
-
+            self.vel[i] += self.force[i]*dt/self.mass[i]
             self.loc[i] += self.vel[i]*dt
 
         for balls in self.loc:
