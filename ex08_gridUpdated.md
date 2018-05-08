@@ -169,7 +169,6 @@ class Game:
         self.lighting.LightPosition()
         if self.gridMode :
             self.graphics.drawGrid(100, self.gridAngle, self.gridAxis)
-            print(self.gridAngle, self.gridAxis)
 
     def afterFrame(self):
 
