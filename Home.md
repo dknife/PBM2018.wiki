@@ -27,6 +27,8 @@
 
 [강의 5 - 다양한 힘](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecKOR05Buoyance.pdf)
 
+[강의 6 - 2차원 강체](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecGP05_RigidBody2D.pdf)
+
 ### 실습
 
 [[실습 1 - 파이썬 기초|ex01_pythonbasics]]
