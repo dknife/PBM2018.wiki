@@ -76,4 +76,7 @@
 [[실습 8 - Simulation Engine|ex08_gridUpdated]] 
 
 > [[실습 8-1 - 호버크래프트를 위한 기본 코드|ex08_hoverCraftFrame]]
+
+> [[실습 8-2 - 호버크래프트 개선|ex08_hoverCraftVer1]]
+
 --------------------
