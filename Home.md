@@ -29,6 +29,9 @@
 
 [강의 6 - 2차원 강체](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecKOR062DRigid.pdf)
 
+[강의 7 - 충돌하는 입자](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecGP06_CollisionResponseKorean.pdf)
+
+
 ### 실습
 
 [[실습 1 - 파이썬 기초|ex01_pythonbasics]]
