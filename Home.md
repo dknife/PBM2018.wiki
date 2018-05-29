@@ -31,6 +31,7 @@
 
 [강의 7 - 충돌하는 입자](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecGP06_CollisionResponseKorean.pdf)
 
+[강의 8 - 입자의 비탄성 충돌](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecGP08_InelasticCollision.pdf)
 
 ### 실습
 
