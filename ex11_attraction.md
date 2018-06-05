@@ -34,8 +34,9 @@ class myGame(TUGame.Game) :
         root2 = math.sqrt(2.0)
         for i in range(100) :
             l = np.array([myRand(-6, 6), 0.0, myRand(-6, 6)])
-            self.particle[i].set(l)
-            self.particle[i].setRadius(0.2)
+            self.particle[i].set(l, -np.array([l[2], 0, -l[0]])*0.1)
+            #self.particle[i].setRadius(0.2)
+            self.particle[i].setMass(myRand(0.001, 0.01))
 
         return
 
@@ -43,13 +44,28 @@ class myGame(TUGame.Game) :
 
     def frame(self):
         dt = self.getDt()
-
+        dt = 0.03
 
         super().frame()
 
+
+        # compute force
+        # ????
+        for p in self.particle :
+            p.resetForce();
+
+        for i in range(100) :
+            for j in range(i+1, 100) :
+                pi = self.particle[i];
+                pj = self.particle[j];
+
+                f = pi.computeForce(pj);
+                pi.addForce(f);
+                pj.addForce(-f);
+
+
         for p in self.particle :
             p.simulate(dt)
-            p.colHandle()
 
         for i in range(100) :
             for j in range(i+1, 100) :
@@ -141,6 +157,20 @@ class Particle :
         self.vel = self.vel + acc*dt
         self.loc = self.loc + self.vel*dt
 
+    def computeForce(self, other):
+        l0 = self.loc
+        l1 = other.loc
+        m0 = self.mass
+        m1 = other.mass
+        dir = l1-l0
+        r   = np.linalg.norm(dir)
+        dir = dir/r
+        G = 40.5
+        force = (G * m1*m0 / (r**2.0)) *dir
+        return force
+
+
+
     def colHandlePair(self, other):
         l0 = self.loc
         l1 = other.loc
@@ -156,10 +186,12 @@ class Particle :
         dist = np.linalg.norm(N)
         N = N/dist
 
+        e = 0.1;
+
         if dist < R : # collision
             penetration = R - dist
-            l0 += penetration * N
-            l1 -= penetration * N
+            l0 += (0.5+0.5*e)*penetration * N
+            l1 -= (0.5+0.5*e)*penetration * N
             # 속도가 서로 파고 드는가?
             Vrel = v0 - v1
             if np.dot(Vrel, N) < 0:
@@ -168,7 +200,7 @@ class Particle :
                 vp0 = np.dot(N, v0)
                 vp1 = np.dot(N, v1)
 
-                e = 0.2;
+
                 J = (1 + e) * (vp1 - vp0) * m0 * m1 / (m0 + m1)
 
                 v0new =  J / m0 + vp0;
