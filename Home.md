@@ -122,6 +122,8 @@
 
 > [[실습 12-2 - Mass-Spring|ex12_MassSpring]]
 
-> [[실습 12-3 - Damping 1|ex12_MassSpringDragDamping]]
+> [[실습 12-3 - 입자를 감속시키는 댐핑 모델|ex12_MassSpringDragDamping]]
+
+> [[실습 12-3 - 스프링 댐핑이 포함된 모델|ex12_MassSpringDamper]]
 
 --------------------
