@@ -227,10 +227,10 @@ class MassSpring:
 
 
     def initObject(self):
-        l0 = np.array([ 0.0, 10., 0.])
-        l1 = np.array([ 0.0, 0., -10])
-        l2 = np.array([-5.0, 0., 5.])
-        l3 = np.array([ 5.0, 0., 5.])
+        l0 = np.array([ 0.0, 30., 0.])
+        l1 = np.array([ 0.0, 20., -10])
+        l2 = np.array([-5.0, 20., 5.])
+        l3 = np.array([ 5.0, 20., 5.])
 
         self.particle[0].set(l0)
         self.particle[1].set(l1)
@@ -242,13 +242,15 @@ class MassSpring:
             p.setGravity(np.array([0., -9.8, 0.0]))
 
         for s in self.spring :
-            s.setL0(11.0)
-            s.setK(5000.0)
+            s.setL0(10.0)
+            s.setK(1000.0)
 
     def simulate(self, dt):
 
+
         for p in self.particle :
             p.resetForce()
+            p.addDragForce()
 
         for s in self.spring:
             s.addForce()
