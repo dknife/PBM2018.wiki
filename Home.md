@@ -35,6 +35,8 @@
 
 [강의 8 - 입자의 비탄성 충돌](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecGP08_InelasticCollision.pdf)
 
+[강의 9 - 스프링 댐퍼 모델](https://github.com/dknife/PBM2018/raw/master/LectureNotes/LecGP07_SpringDamperKorean.pdf)
+
 ### 실습
 
 [[실습 1 - 파이썬 기초|ex01_pythonbasics]]
