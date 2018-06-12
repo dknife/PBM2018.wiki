@@ -120,6 +120,8 @@
 
 > [[실습 12-1 - 간단한 스프링|ex12_springHO]]
 
-> [[실습 12-1 - Mass-Spring|ex12_MassSpring]]
+> [[실습 12-2 - Mass-Spring|ex12_MassSpring]]
+
+> [[실습 12-3 - Damping 1|ex12_MassSpringDragDamping]]
 
 --------------------
